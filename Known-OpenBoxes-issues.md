@@ -1,6 +1,6 @@
 # Known OpenBoxes issues
 
-OpenBoxes behavior that the live checks found (test server, OpenBoxes 0.9.7, 2026-11-19). ob-api does not hide errors: it reports what OpenBoxes answers.
+OpenBoxes behavior that the live checks found (test server, OpenBoxes 0.9.7). ob-api does not hide errors: it reports what OpenBoxes answers.
 
 | Area                  | What happens                                                                                                                                                                                                | What to do                                                                                                      |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

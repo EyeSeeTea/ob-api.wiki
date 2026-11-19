@@ -3,7 +3,7 @@
 `@eyeseetea/ob-api` is the TypeScript client for the OpenBoxes REST API. This wiki tells you which method to use for each task, what it sends to OpenBoxes, and what it returns.
 
 > **Source of truth:** the code (`src/api/`) and the specs (`openspec/specs/`). This wiki follows them. When they differ, the code is correct; report the difference.
-> Checked against OpenBoxes **0.9.7**. Last update: 2026-11-19 (`feature/typed-endpoints`, PR #2).
+> Checked against OpenBoxes **0.9.7**.
 
 ## 1. Set up the client
 

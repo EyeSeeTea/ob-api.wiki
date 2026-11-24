@@ -8,6 +8,7 @@ Use these when no resource method fits.
 | `requestUntyped({ method, url, params?, data? })`        | Any other endpoint                                                                          | None                                                                  |
 | `login(locationId?)`                                     | A new login, optionally at a location                                                       | —                                                                     |
 | `chooseLocation(locationId)`                             | Change the session location (`GET /chooseLocation/{id}`)                                    | —                                                                     |
+| `appContext.get()`                                       | The OpenBoxes version: `{ appVersion, buildNumber, buildDate }` (`GET /getAppContext`)      | Run time: the answer. `500` without a session location                |
 
 ## `request`: the typed endpoint map
 

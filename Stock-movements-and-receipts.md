@@ -81,6 +81,8 @@ For an **outbound** movement, call `createPicklist(id)` and `validatePicklist(id
 
 ## Workflow: receive a shipment
 
+`sdk.shipments.receive` runs these steps for you, and copies the lot and expiry from the receipt: see [SDK](SDK). The steps with the low-level methods:
+
 ```ts
 const receipt = await api.partialReceipts.get(shipmentId).getData();
 

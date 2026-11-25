@@ -56,10 +56,10 @@ const documents = movements.flatMap(
 
 - **Cost.** `listWithDocuments` sends 1 + page size requests, at most 4 reads at the same time. When 1 read fails, the call fails.
 - **Lot and expiry.** `receive` copies the product, the lot and the expiry from the receipt. OpenBoxes receives the stock into the lot of the save body, so a body without them loses the lot.
-- **Only the given items.** `receive` sends only the items that you give. You decide which items, how many, and whether the shipment is already received.
+- **Only the given items.** `receive` sends only the items that you give. Give each `shipmentItemId` once: a repeated one rejects the call before any request. You decide which items, how many, and whether the shipment is already received.
 - **Failed completion.** The receipt stays `PENDING`. A second `receive` with the same items continues it: the SDK sends the ids of the `PENDING` receipt. While the receipt is `PENDING`, it has only its saved items, so `receive` rejects other items as unknown.
 - **Session location.** A workflow with a `locationId` calls `chooseLocation` first. The workflows of 1 `OBSdk` that take a `locationId` run one at a time. The session stays at that location after the workflow. Your own `api.chooseLocation` or `api.login` calls are not in this lock: if you also change the location directly, give the SDK its own `OBApi`.
-- **Retries.** A failed `GET` is sent again after a network error or status `429`, `502`, `503` or `504`: 3 attempts, with a wait of 500 ms, then 1000 ms. A write is never sent again. `retry: { attempts: 1 }` turns the retries off.
+- **Retries.** A failed `GET` is sent again after a network error or status `429`, `502`, `503` or `504`: 3 attempts, with a wait of 500 ms, then 1000 ms. A write is never sent again. `retry: { attempts: 1 }` turns the retries off. `new OBSdk` throws a `RangeError` when `retry.attempts` or `concurrency` is not an integer of 1 or more, or when `delayMs` is less than 0.
 - **Cancel.** `cancel()` stops the request in progress and sends no later request.
 - **Server version.** `getAppContext` answers `500` without a session location: give a `locationId`, or the `version` option. The SDK reads the version once and keeps it.
 - **1 interface for every version.** The inputs and results have the shapes of OpenBoxes 0.9.7 (`OB_REFERENCE_VERSION`). When a server version needs other shapes, a version mapper inside the SDK changes them. No mapper exists yet.
